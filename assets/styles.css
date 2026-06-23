@@ -11,6 +11,8 @@
   --gold:         #C49A3F;  /* primary brand accent (line-art gold)*/
   --gold-dark:    #A8822E;  /* hover / active                      */
   --gold-soft:    #EBDCBE;  /* borders, soft fills                 */
+  --brand-gold:   #F9B200;  /* vivid Pasta Ama banner gold         */
+  --brand-gold-lt:#FFC32E;  /* lighter sheen for banner gradient   */
   --ink:          #3E3326;  /* primary text (warm dark brown)      */
   --ink-soft:     #75664E;  /* secondary text                      */
   --border:       #E4D6BD;  /* input borders                       */
@@ -43,9 +45,9 @@ body[data-lang="en"] .lang-th { display: none; }
 
 /* ===== Header ===== */
 .site-header {
-  background: var(--gold);
-  background-image: linear-gradient(120deg, var(--gold) 0%, var(--gold-dark) 100%);
-  box-shadow: 0 2px 14px rgba(120, 92, 35, 0.18);
+  background: var(--brand-gold);
+  background-image: linear-gradient(120deg, var(--brand-gold-lt) 0%, var(--brand-gold) 62%);
+  box-shadow: 0 2px 14px rgba(180, 130, 0, 0.22);
 }
 .header-inner {
   max-width: var(--maxw);
