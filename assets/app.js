@@ -72,22 +72,32 @@ function clearErrors(form) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Friendly per-field messages: "กรุณากรอก<ชื่อช่อง>" / "Please enter <field>"
+function msgFill(labelKey) { return t("err_fill_prefix") + t(labelKey); }
+function msgSelect(labelKey) { return t("err_select_prefix") + t(labelKey); }
+
 function validate(form) {
   clearErrors(form);
   let ok = true;
   const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : "");
 
-  // required text fields
-  ["fullName", "nickname", "phone", "lineId"].forEach((n) => {
-    if (!v(n)) { setError(n, t("err_required")); ok = false; }
+  // required text fields -> "กรุณากรอก<ชื่อช่อง>"
+  const requiredText = {
+    fullName: "f_fullname_label",
+    nickname: "f_nickname_label",
+    phone: "f_phone_label",
+    lineId: "f_line_label",
+  };
+  Object.keys(requiredText).forEach((n) => {
+    if (!v(n)) { setError(n, msgFill(requiredText[n])); ok = false; }
   });
 
   // email
-  if (!v("email")) { setError("email", t("err_required")); ok = false; }
+  if (!v("email")) { setError("email", msgFill("f_email_label")); ok = false; }
   else if (!EMAIL_RE.test(v("email"))) { setError("email", t("err_email")); ok = false; }
 
-  // main platform
-  if (!v("mainPlatform")) { setError("mainPlatform", t("err_select")); ok = false; }
+  // main platform (select)
+  if (!v("mainPlatform")) { setError("mainPlatform", msgSelect("f_mainplatform_label")); ok = false; }
 
   // at least one social channel link
   const anySocial = ["igLink", "tiktokLink", "ytLink", "fbLink"].some((n) => v(n));
@@ -95,18 +105,28 @@ function validate(form) {
 
   // portfolio link
   const link = v("portfolioLink");
-  if (!link) { setError("portfolioLink", t("err_required")); ok = false; }
+  if (!link) { setError("portfolioLink", msgFill("f_portfolio_label")); ok = false; }
   else if (!/^https?:\/\/.+/i.test(link)) { setError("portfolioLink", t("err_url")); ok = false; }
 
   // compensation type (radio)
   const comp = form.querySelector('input[name="compensationType"]:checked');
-  if (!comp) { setError("compensationType", t("err_select")); ok = false; }
+  if (!comp) { setError("compensationType", msgSelect("f_comp_label")); ok = false; }
 
   // consent
   if (!form.elements["agreeReview"].checked) { setError("agreeReview", t("err_check")); ok = false; }
   if (!form.elements["agreeContact"].checked) { setError("agreeContact", t("err_check")); ok = false; }
 
   return ok;
+}
+
+// Scroll to (and focus) the first field with an error so nothing is missed.
+function focusFirstError(form) {
+  const target = form.querySelector(".invalid, .error:not(:empty)");
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (typeof target.focus === "function" && target.matches("input, select, textarea")) {
+    target.focus({ preventScroll: true });
+  }
 }
 
 /* ---------------- Collect ---------------- */
@@ -167,7 +187,11 @@ async function send(payload, form, btn) {
 document.getElementById("applicationForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
-  if (validate(form)) send(collect(form), form, form.querySelector("button[type=submit]"));
+  if (validate(form)) {
+    send(collect(form), form, form.querySelector("button[type=submit]"));
+  } else {
+    focusFirstError(form);
+  }
 });
 
 /* ---------------- Success modal ---------------- */

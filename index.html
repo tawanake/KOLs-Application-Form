@@ -17,8 +17,8 @@
     <div class="header-inner">
       <img src="assets/logo.svg" alt="Pasta Ama" class="brand-logo" />
       <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
-        <span class="lang-th">EN</span>
-        <span class="lang-en">ไทย</span>
+        <span class="lang-th"><img class="flag" src="assets/flag-en.svg" alt="" aria-hidden="true" />EN</span>
+        <span class="lang-en"><img class="flag" src="assets/flag-th.svg" alt="" aria-hidden="true" />ไทย</span>
       </button>
     </div>
   </header>
@@ -49,30 +49,30 @@
 
       <div class="grid-2">
         <div class="field">
-          <label for="fullName" data-i18n="f_fullname_label"></label>
+          <label for="fullName"><span data-i18n="f_fullname_label"></span><span class="req">*</span></label>
           <input type="text" id="fullName" name="fullName" required data-i18n-ph="f_fullname_ph" />
           <p class="error" data-error-for="fullName"></p>
         </div>
         <div class="field">
-          <label for="nickname" data-i18n="f_nickname_label"></label>
+          <label for="nickname"><span data-i18n="f_nickname_label"></span><span class="req">*</span></label>
           <input type="text" id="nickname" name="nickname" required data-i18n-ph="f_nickname_ph" />
           <p class="error" data-error-for="nickname"></p>
         </div>
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="phone" data-i18n="f_phone_label"></label>
+          <label for="phone"><span data-i18n="f_phone_label"></span><span class="req">*</span></label>
           <input type="tel" id="phone" name="phone" required data-i18n-ph="f_phone_ph" />
           <p class="error" data-error-for="phone"></p>
         </div>
         <div class="field">
-          <label for="email" data-i18n="f_email_label"></label>
+          <label for="email"><span data-i18n="f_email_label"></span><span class="req">*</span></label>
           <input type="email" id="email" name="email" required data-i18n-ph="f_email_ph" />
           <p class="error" data-error-for="email"></p>
         </div>
       </div>
       <div class="field">
-        <label for="lineId" data-i18n="f_line_label"></label>
+        <label for="lineId"><span data-i18n="f_line_label"></span><span class="req">*</span></label>
         <input type="text" id="lineId" name="lineId" required data-i18n-ph="f_line_ph" />
         <p class="error" data-error-for="lineId"></p>
       </div>
@@ -83,7 +83,7 @@
         <p class="card-sub" data-i18n="s2_sub"></p>
 
         <div class="field">
-          <label for="mainPlatform" data-i18n="f_mainplatform_label"></label>
+          <label for="mainPlatform"><span data-i18n="f_mainplatform_label"></span><span class="req">*</span></label>
           <select id="mainPlatform" name="mainPlatform" required>
             <option value="" data-i18n="opt_choose"></option>
             <option value="Instagram" data-i18n="pf_ig"></option>
@@ -168,7 +168,7 @@
         </div>
 
         <div class="field">
-          <label for="portfolioLink" data-i18n="f_portfolio_label"></label>
+          <label for="portfolioLink"><span data-i18n="f_portfolio_label"></span><span class="req">*</span></label>
           <input type="url" id="portfolioLink" name="portfolioLink" required placeholder="https://..." />
           <p class="hint" data-i18n="f_portfolio_hint"></p>
           <p class="error" data-error-for="portfolioLink"></p>
@@ -255,7 +255,7 @@
         <h3 data-i18n="s6_heading"></h3>
         <p class="card-sub" data-i18n="s6_sub"></p>
         <div class="field">
-          <label data-i18n="f_comp_label"></label>
+          <label><span data-i18n="f_comp_label"></span><span class="req">*</span></label>
           <label class="check-row"><input type="radio" name="compensationType" value="Barter" /><span class="check-text" data-i18n="comp_barter"></span></label>
           <label class="check-row"><input type="radio" name="compensationType" value="Paid" /><span class="check-text" data-i18n="comp_paid"></span></label>
           <label class="check-row"><input type="radio" name="compensationType" value="Both" /><span class="check-text" data-i18n="comp_both"></span></label>
@@ -279,12 +279,12 @@
         <h3 data-i18n="s7_heading"></h3>
         <label class="check-row">
           <input type="checkbox" id="agreeReview" name="agreeReview" required />
-          <span class="check-text" data-i18n="agree_review"></span>
+          <span class="check-text"><span data-i18n="agree_review"></span><span class="req">*</span></span>
         </label>
         <p class="error" data-error-for="agreeReview"></p>
         <label class="check-row">
           <input type="checkbox" id="agreeContact" name="agreeContact" required />
-          <span class="check-text" data-i18n="agree_contact"></span>
+          <span class="check-text"><span data-i18n="agree_contact"></span><span class="req">*</span></span>
         </label>
         <p class="error" data-error-for="agreeContact"></p>
       </div>

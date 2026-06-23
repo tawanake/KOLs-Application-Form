@@ -57,18 +57,31 @@ body[data-lang="en"] .lang-th { display: none; }
 }
 .brand-logo { height: 34px; width: auto; display: block; }
 .lang-toggle {
+  display: inline-flex;
+  align-items: center;
   background: rgba(255,255,255,0.18);
   border: 1px solid rgba(255,255,255,0.55);
   color: #fff;
   font-family: "Poppins", sans-serif;
   font-weight: 600;
   font-size: 13px;
-  padding: 7px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
   transition: background .15s ease;
 }
 .lang-toggle:hover { background: rgba(255,255,255,0.3); }
+.lang-toggle span { display: inline-flex; align-items: center; gap: 7px; }
+.flag {
+  width: 22px; height: 15px;
+  border-radius: 3px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.65);
+}
+
+/* required-field asterisk */
+.req { color: var(--error); margin-left: 3px; font-weight: 700; }
 
 /* ===== Page ===== */
 .page { max-width: var(--maxw); margin: 0 auto; padding: 28px 20px 60px; }
