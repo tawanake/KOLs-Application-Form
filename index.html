@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasta Ama · สมัครเป็นครีเอเตอร์ / KOL Application</title>
+  <meta name="description" content="ฟอร์มสมัครเป็นครีเอเตอร์/KOL ร่วมงานทำคอนเทนต์กับ Pasta Ama — ส่งโปรไฟล์ให้ทีมการตลาดพิจารณา" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.svg" alt="Pasta Ama" class="brand-logo" />
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="lang-th">EN</span>
+        <span class="lang-en">ไทย</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ===== Intro ===== -->
+    <section class="intro">
+      <p class="kicker" data-i18n="kicker"></p>
+      <h1 data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <ul class="benefits">
+        <li><span class="dot"></span><span data-i18n="benefit1"></span></li>
+        <li><span class="dot"></span><span data-i18n="benefit2"></span></li>
+        <li><span class="dot"></span><span data-i18n="benefit3"></span></li>
+      </ul>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- KOL / CREATOR APPLICATION                                      -->
+    <!-- ============================================================= -->
+    <form id="applicationForm" class="card" novalidate>
+
+      <!-- Section 1: Contact -->
+      <div class="card-head">
+        <span class="step-badge">1</span>
+        <h2 data-i18n="s1_heading"></h2>
+      </div>
+      <p class="card-sub" data-i18n="s1_sub"></p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fullName" data-i18n="f_fullname_label"></label>
+          <input type="text" id="fullName" name="fullName" required data-i18n-ph="f_fullname_ph" />
+          <p class="error" data-error-for="fullName"></p>
+        </div>
+        <div class="field">
+          <label for="nickname" data-i18n="f_nickname_label"></label>
+          <input type="text" id="nickname" name="nickname" required data-i18n-ph="f_nickname_ph" />
+          <p class="error" data-error-for="nickname"></p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="phone" data-i18n="f_phone_label"></label>
+          <input type="tel" id="phone" name="phone" required data-i18n-ph="f_phone_ph" />
+          <p class="error" data-error-for="phone"></p>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="f_email_label"></label>
+          <input type="email" id="email" name="email" required data-i18n-ph="f_email_ph" />
+          <p class="error" data-error-for="email"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lineId" data-i18n="f_line_label"></label>
+        <input type="text" id="lineId" name="lineId" required data-i18n-ph="f_line_ph" />
+        <p class="error" data-error-for="lineId"></p>
+      </div>
+
+      <!-- Section 2: Social channels -->
+      <div class="subsection">
+        <h3 data-i18n="s2_heading"></h3>
+        <p class="card-sub" data-i18n="s2_sub"></p>
+
+        <div class="field">
+          <label for="mainPlatform" data-i18n="f_mainplatform_label"></label>
+          <select id="mainPlatform" name="mainPlatform" required>
+            <option value="" data-i18n="opt_choose"></option>
+            <option value="Instagram" data-i18n="pf_ig"></option>
+            <option value="TikTok" data-i18n="pf_tiktok"></option>
+            <option value="YouTube" data-i18n="pf_youtube"></option>
+            <option value="Facebook" data-i18n="pf_facebook"></option>
+            <option value="Other" data-i18n="pf_other"></option>
+          </select>
+          <p class="error" data-error-for="mainPlatform"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="igLink" data-i18n="ig_link_label"></label>
+            <input type="text" id="igLink" name="igLink" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="field">
+            <label for="igFollowers" data-i18n="ig_followers_label"></label>
+            <input type="text" id="igFollowers" name="igFollowers" data-i18n-ph="followers_ph" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="tiktokLink" data-i18n="tiktok_link_label"></label>
+            <input type="text" id="tiktokLink" name="tiktokLink" placeholder="https://tiktok.com/@..." />
+          </div>
+          <div class="field">
+            <label for="tiktokFollowers" data-i18n="tiktok_followers_label"></label>
+            <input type="text" id="tiktokFollowers" name="tiktokFollowers" data-i18n-ph="followers_ph" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ytLink" data-i18n="yt_link_label"></label>
+            <input type="text" id="ytLink" name="ytLink" placeholder="https://youtube.com/@..." />
+          </div>
+          <div class="field">
+            <label for="ytSubs" data-i18n="yt_subs_label"></label>
+            <input type="text" id="ytSubs" name="ytSubs" data-i18n-ph="followers_ph" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fbLink" data-i18n="fb_link_label"></label>
+            <input type="text" id="fbLink" name="fbLink" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="field">
+            <label for="fbFollowers" data-i18n="fb_followers_label"></label>
+            <input type="text" id="fbFollowers" name="fbFollowers" data-i18n-ph="followers_ph" />
+          </div>
+        </div>
+        <p class="error" data-error-for="social"></p>
+
+        <div class="field">
+          <label for="avgViews">
+            <span data-i18n="f_avgviews_label"></span>
+            <span class="optional" data-i18n="optional"></span>
+          </label>
+          <input type="text" id="avgViews" name="avgViews" data-i18n-ph="f_avgviews_ph" />
+        </div>
+      </div>
+
+      <!-- Section 3: Content style & portfolio -->
+      <div class="subsection">
+        <h3 data-i18n="s3_heading"></h3>
+        <p class="card-sub" data-i18n="s3_sub"></p>
+
+        <div class="field">
+          <label data-i18n="f_contenttype_label"></label>
+          <div class="check-grid">
+            <label class="check-row"><input type="checkbox" name="contentType" value="Food review" /><span class="check-text" data-i18n="ct_food"></span></label>
+            <label class="check-row"><input type="checkbox" name="contentType" value="Lifestyle" /><span class="check-text" data-i18n="ct_lifestyle"></span></label>
+            <label class="check-row"><input type="checkbox" name="contentType" value="Vlog" /><span class="check-text" data-i18n="ct_vlog"></span></label>
+            <label class="check-row"><input type="checkbox" name="contentType" value="Entertainment" /><span class="check-text" data-i18n="ct_ent"></span></label>
+            <label class="check-row"><input type="checkbox" name="contentType" value="Travel" /><span class="check-text" data-i18n="ct_travel"></span></label>
+            <label class="check-row"><input type="checkbox" name="contentType" value="Other" id="ctOther" /><span class="check-text" data-i18n="ct_other"></span></label>
+          </div>
+        </div>
+        <div class="field is-hidden" id="contentOtherField">
+          <label for="contentTypeOther" data-i18n="f_contentother_label"></label>
+          <input type="text" id="contentTypeOther" name="contentTypeOther" data-i18n-ph="f_contentother_ph" />
+        </div>
+
+        <div class="field">
+          <label for="portfolioLink" data-i18n="f_portfolio_label"></label>
+          <input type="url" id="portfolioLink" name="portfolioLink" required placeholder="https://..." />
+          <p class="hint" data-i18n="f_portfolio_hint"></p>
+          <p class="error" data-error-for="portfolioLink"></p>
+        </div>
+        <div class="field">
+          <label for="portfolioNote">
+            <span data-i18n="f_portfolionote_label"></span>
+            <span class="optional" data-i18n="optional"></span>
+          </label>
+          <textarea id="portfolioNote" name="portfolioNote" rows="2" data-i18n-ph="f_portfolionote_ph"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 4: Audience -->
+      <div class="subsection">
+        <h3 data-i18n="s4_heading"></h3>
+        <p class="card-sub" data-i18n="s4_sub"></p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="audienceGender" data-i18n="f_audgender_label"></label>
+            <select id="audienceGender" name="audienceGender">
+              <option value="" data-i18n="opt_choose"></option>
+              <option value="Mostly female" data-i18n="ag_female"></option>
+              <option value="Mostly male" data-i18n="ag_male"></option>
+              <option value="Balanced" data-i18n="ag_mixed"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="audienceAge" data-i18n="f_audage_label"></label>
+            <select id="audienceAge" name="audienceAge">
+              <option value="" data-i18n="opt_choose"></option>
+              <option value="Under 18" data-i18n="age_u18"></option>
+              <option value="18-24" data-i18n="age_1824"></option>
+              <option value="25-34" data-i18n="age_2534"></option>
+              <option value="35-44" data-i18n="age_3544"></option>
+              <option value="45+" data-i18n="age_45"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="audienceLocation" data-i18n="f_audloc_label"></label>
+          <input type="text" id="audienceLocation" name="audienceLocation" data-i18n-ph="f_audloc_ph" />
+        </div>
+      </div>
+
+      <!-- Section 5: Branch & availability -->
+      <div class="subsection">
+        <h3 data-i18n="s5_heading"></h3>
+        <p class="card-sub" data-i18n="s5_sub"></p>
+        <div class="field">
+          <label for="preferredBranch" data-i18n="f_branch_label"></label>
+          <select id="preferredBranch" name="preferredBranch">
+            <option value="" data-i18n="branch_any"></option>
+            <option value="Pasta Ama - Central World">Pasta Ama · Central World</option>
+            <option value="Pasta Ama - Siam Paragon">Pasta Ama · Siam Paragon</option>
+            <option value="Pasta Ama - EmQuartier">Pasta Ama · EmQuartier</option>
+            <option value="Pasta Ama - The Mall Bangkapi">Pasta Ama · The Mall Bangkapi</option>
+            <option value="Pasta Ama - Mega Bangna">Pasta Ama · Mega Bangna</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="area">
+              <span data-i18n="f_area_label"></span>
+              <span class="optional" data-i18n="optional"></span>
+            </label>
+            <input type="text" id="area" name="area" data-i18n-ph="f_area_ph" />
+          </div>
+          <div class="field">
+            <label for="availability" data-i18n="f_avail_label"></label>
+            <input type="text" id="availability" name="availability" data-i18n-ph="f_avail_ph" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Collaboration -->
+      <div class="subsection">
+        <h3 data-i18n="s6_heading"></h3>
+        <p class="card-sub" data-i18n="s6_sub"></p>
+        <div class="field">
+          <label data-i18n="f_comp_label"></label>
+          <label class="check-row"><input type="radio" name="compensationType" value="Barter" /><span class="check-text" data-i18n="comp_barter"></span></label>
+          <label class="check-row"><input type="radio" name="compensationType" value="Paid" /><span class="check-text" data-i18n="comp_paid"></span></label>
+          <label class="check-row"><input type="radio" name="compensationType" value="Both" /><span class="check-text" data-i18n="comp_both"></span></label>
+          <p class="error" data-error-for="compensationType"></p>
+        </div>
+        <div class="field is-hidden" id="rateField">
+          <label for="rate" data-i18n="f_rate_label"></label>
+          <input type="text" id="rate" name="rate" data-i18n-ph="f_rate_ph" />
+        </div>
+        <div class="field">
+          <label for="whyCollab">
+            <span data-i18n="f_why_label"></span>
+            <span class="optional" data-i18n="optional"></span>
+          </label>
+          <textarea id="whyCollab" name="whyCollab" rows="3" data-i18n-ph="f_why_ph"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 7: Consent -->
+      <div class="subsection">
+        <h3 data-i18n="s7_heading"></h3>
+        <label class="check-row">
+          <input type="checkbox" id="agreeReview" name="agreeReview" required />
+          <span class="check-text" data-i18n="agree_review"></span>
+        </label>
+        <p class="error" data-error-for="agreeReview"></p>
+        <label class="check-row">
+          <input type="checkbox" id="agreeContact" name="agreeContact" required />
+          <span class="check-text" data-i18n="agree_contact"></span>
+        </label>
+        <p class="error" data-error-for="agreeContact"></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-i18n="btn_submit"></button>
+      <p class="form-status" data-status-for="applicationForm" role="status"></p>
+    </form>
+
+    <footer class="page-footer">
+      <img src="assets/logo.svg" alt="Pasta Ama" class="footer-logo" />
+      <p data-i18n="footer_note"></p>
+    </footer>
+  </main>
+
+  <!-- Success overlay -->
+  <div id="successModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-check">✓</div>
+      <h3 id="successTitle" data-i18n="success_title"></h3>
+      <p id="successBody" data-i18n="success_body"></p>
+      <button type="button" class="btn btn-primary" id="successClose" data-i18n="success_close"></button>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

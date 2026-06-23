@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตัวอย่างการฝังฟอร์ม (iframe) — Pasta Ama</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f5; }
+    .demo-site-header { background:#222; color:#fff; padding:16px 24px; font-weight:600; }
+    .wrap { max-width: 760px; margin: 24px auto; padding: 0 12px; }
+    p { color:#555; }
+    /* The iframe: full width, tall enough for the form. */
+    iframe.pa-form {
+      width: 100%;
+      min-height: 1700px;
+      border: 0;
+      border-radius: 12px;
+      background: #FBF4E9;
+    }
+  </style>
+</head>
+<body>
+  <!-- This black bar represents YOUR existing brand website around the form -->
+  <div class="demo-site-header">www.pastaama.com (เว็บแบรนด์ของคุณ)</div>
+
+  <div class="wrap">
+    <h2>ตัวอย่าง: ฝังฟอร์มลงในหน้าเว็บแบรนด์ด้วย iframe</h2>
+    <p>
+      ทีม MA แค่นำโค้ดบรรทัดด้านล่างไปวางในหน้าที่ต้องการ แล้วเปลี่ยน
+      <code>src</code> เป็น URL จริงที่ deploy ไว้ (เช่น
+      <code>https://form.pastaama.com</code>)
+    </p>
+
+    <!-- ▼▼▼ โค้ดที่ MA นำไปใช้ — เปลี่ยน src เป็น URL จริงหลัง deploy ▼▼▼ -->
+    <iframe class="pa-form" src="index.html" title="Pasta Ama KOL Campaign Form" loading="lazy"></iframe>
+    <!-- ▲▲▲ -->
+  </div>
+</body>
+</html>
