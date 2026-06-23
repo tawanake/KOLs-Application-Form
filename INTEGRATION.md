@@ -25,18 +25,22 @@ Google Apps Script Web App  ──►  Google Sheet (แท็บ "Applications"
 
 ## ส่วนที่ 1 — ตั้งค่าหลังบ้าน (Google Sheet) ⏱️ ~10 นาที
 
-1. ไปที่ <https://sheets.google.com> สร้างสเปรดชีตใหม่ ตั้งชื่อเช่น `Pasta Ama – KOL Applications`
-2. เมนู **Extensions ▸ Apps Script**
-3. ลบโค้ดตัวอย่างทั้งหมด แล้วคัดลอกเนื้อหาจากไฟล์ **`backend/Code.gs`** มาวาง กด 💾 บันทึก
-4. ที่แถบเครื่องมือด้านบน เลือกฟังก์ชัน **`setup`** แล้วกด **Run**
-   - ครั้งแรกจะขอสิทธิ์ → กด *Review permissions* → เลือกบัญชี → *Advanced* → *Go to (project)* → *Allow*
-   - เมื่อรันเสร็จ จะมีแท็บ `Applications` พร้อมหัวคอลัมน์
-5. กด **Deploy ▸ New deployment**
+> ✅ โค้ดผูกกับชีตใบนี้ไว้แล้ว (ระบุ `SHEET_ID` ไว้ในไฟล์ `backend/Code.gs`):
+> <https://docs.google.com/spreadsheets/d/1Onj4zVflU_ItRMXvy40_wUyoa7cmmtCe4ipF0tv_UgY/edit>
+> ข้อมูลที่ส่งมาจะไปลงแท็บ `Applications` ของชีตนี้โดยอัตโนมัติ
+> (ถ้าจะเปลี่ยนชีต ให้แก้ค่า `SHEET_ID` ที่บรรทัดบนๆ ของ `Code.gs`)
+
+1. เปิด **ชีตที่ผูกไว้** (ลิงก์ด้านบน) แล้วไปเมนู **Extensions ▸ Apps Script**
+2. ลบโค้ดตัวอย่างทั้งหมด แล้วคัดลอกเนื้อหาจากไฟล์ **`backend/Code.gs`** มาวาง กด 💾 บันทึก
+3. ที่แถบเครื่องมือด้านบน เลือกฟังก์ชัน **`setup`** แล้วกด **Run**
+   - ครั้งแรกจะขอสิทธิ์ → กด *Review permissions* → เลือกบัญชี (บัญชีที่เป็นเจ้าของชีต) → *Advanced* → *Go to (project)* → *Allow*
+   - เมื่อรันเสร็จ จะมีแท็บ `Applications` พร้อมหัวคอลัมน์ในชีตนี้
+4. กด **Deploy ▸ New deployment**
    - ไอคอนเฟือง ⚙️ ข้าง "Select type" → เลือก **Web app**
    - **Execute as:** `Me`
    - **Who has access:** `Anyone`
    - กด **Deploy** แล้ว **คัดลอก Web app URL** (ลงท้ายด้วย `/exec`)
-6. ทดสอบ: เปิด URL นั้นในเบราว์เซอร์ ควรเห็นข้อความ `{"ok":true,...}`
+5. ทดสอบ: เปิด URL นั้นในเบราว์เซอร์ ควรเห็นข้อความ `{"ok":true,...}`
 
 > 🔁 ทุกครั้งที่แก้ `Code.gs` ต้องกด **Deploy ▸ Manage deployments ▸ ✏️ Edit ▸ Version: New version ▸ Deploy** เพื่อให้มีผล
 
@@ -90,8 +94,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/XXXXX/exec";
 |---|---|
 | ข้อความ/คำ (ไทย-อังกฤษ) | `assets/i18n.js` |
 | สี / ฟอนต์ / ดีไซน์ | `assets/styles.css` (ตัวแปรสีอยู่บนสุดในบล็อก `:root`) |
-| รายชื่อสาขาใน dropdown | `index.html` (ค้นหา `<select id="branch">`) |
+| รายชื่อสาขาใน dropdown | `index.html` (`<select id="preferredBranch">`) + ชื่อสาขา 2 ภาษาที่ `assets/i18n.js` (คีย์ `br_*`) |
 | คอลัมน์ที่บันทึกลงชีต | `backend/Code.gs` (ตัวแปร `COLUMNS`) |
+| เปลี่ยนชีตปลายทาง | `backend/Code.gs` (ตัวแปร `SHEET_ID`) |
 | โลโก้ | แทนที่ `assets/logo.svg` |
 
 ---
