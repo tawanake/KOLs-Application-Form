@@ -11,7 +11,7 @@
    Leave as "" to run in DEMO MODE (no data is sent; success is simulated)
    so you can preview the form before the backend is connected.
    --------------------------------------------------------------- */
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyW6-9f8OSqnPDhFp6s0soFrnV2sYz-HIeVlR2XMl2mIpeTW4kwdB-3jwkx81cOoHbu/exec";
 
 /* ---------------- i18n ---------------- */
 const dict = window.I18N;
