@@ -8,7 +8,7 @@ window.I18N = {
   th: {
     /* intro */
     kicker: "Pasta Ama × Content Creator",
-    title: "สมัครเป็น KOL กับ Pasta Ama",
+    title: "สมัครเป็น KOL กับ PASTA AMA",
     lead: "อยากมารีวิวและทำคอนเทนต์กับ Pasta Ama? กรอกโปรไฟล์ให้ทีมการตลาดพิจารณา แล้วรอการติดต่อกลับ",
     benefit1: "ได้ลิ้มลองเมนูซิกเนเจอร์ของ Pasta Ama",
     benefit2: "ร่วมงานกับแบรนด์ร้านอาหารที่กำลังเติบโต",
@@ -144,7 +144,7 @@ window.I18N = {
 
   en: {
     kicker: "Pasta Ama × Content Creator",
-    title: "Apply to create content with Pasta Ama",
+    title: "Create content with PASTA AMA",
     lead: "Want to review and create content with Pasta Ama? Share your profile with our marketing team for review and we'll get back to you.",
     benefit1: "Taste Pasta Ama's signature dishes",
     benefit2: "Collaborate with a growing restaurant brand",
